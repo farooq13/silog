@@ -4,9 +4,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://python.org)
-[![Django](https://img.shields.io/badge/Django-4.2+-092E20?logo=django&logoColor=white)](https://djangoproject.com)
+[![Django](https://img.shields.io/badge/Django-5.2+-092E20?logo=django&logoColor=white)](https://djangoproject.com)
 [![React](https://img.shields.io/badge/React-18+-61DAFB?logo=react&logoColor=black)](https://react.dev)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-4169E1?logo=postgresql&logoColor=white)](https://postgresql.org)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18+-4169E1?logo=postgresql&logoColor=white)](https://postgresql.org)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 ---
@@ -34,11 +34,11 @@
 
 ## Overview
 
-**Silog** (SIWES + Log) is a full-stack web application that digitizes the Student Industrial Work Experience Scheme (SIWES) workflow for Nigerian university students. The platform replaces paper-based logbooks with a structured digital system, enabling students to document daily activities, track skill acquisition, generate professional reports, and receive real-time feedback from supervisors — all in one place.
+**Silog** is a full-stack web application that digitizes the Student Industrial Work Experience Scheme (SIWES) workflow for Nigerian university students. The platform replaces paper-based logbooks with a structured digital system, enabling students to document daily activities, track skill acquisition, generate professional reports, and receive real-time feedback from supervisors — all in one place.
 
 This repository contains the **MVP (Minimum Viable Product)** — a production-ready core system built to demonstrate the complete SIWES workflow within a 3–4 week development cycle.
 
-> 📄 For planned post-MVP features (Alumni Network, Job Board, Recommendation System, etc.), see [`FUTURE_FEATURES.md`](FUTURE_FEATURES.md).
+>  For planned post-MVP features (Alumni Network, Job Board, Recommendation System, etc.), see [`FUTURE_FEATURES.md`](FUTURE_FEATURES.md).
 
 ---
 
@@ -62,7 +62,7 @@ Silog eliminates each of these friction points through a purpose-built digital p
 
 This MVP delivers a complete, demonstrable system covering the full SIWES workflow from student onboarding through to final report generation. The following feature set was deliberately scoped to maximise value delivery within the available development timeline.
 
-### In Scope ✅
+### In Scope 
 
 | Priority | Feature | Description |
 |---|---|---|
@@ -76,7 +76,7 @@ This MVP delivers a complete, demonstrable system covering the full SIWES workfl
 | 🟡 Medium | Logbook Search & Filter | Full-text search with date range filtering |
 | 🟡 Medium | In-app Notifications | Alerts for comments, approvals, and status changes |
 
-### Out of Scope (MVP) ❌
+### Out of Scope (MVP) 
 
 Features deferred to future milestones are documented in [`FUTURE_FEATURES.md`](FUTURE_FEATURES.md). These include the Alumni Network, Job Board, Recommendation Letter System, Gamification, and AI-powered insights.
 
@@ -90,22 +90,22 @@ Silog follows a **decoupled client-server architecture** with a React SPA fronte
 ┌─────────────────────────────────────────────────────────────┐
 │                        CLIENT LAYER                         │
 │                                                             │
-│   React 18 + Vite  │  React Router v6  │  Tailwind CSS     │
-│   TanStack Query   │  Recharts          │  Axios            │
+│   React + Vite    │  React Router v6  │  Tailwind CSS       │
+│   TanStack Query  │  Recharts         │  Axios              │
 └─────────────────────────┬───────────────────────────────────┘
                           │  HTTPS / REST API (JSON)
 ┌─────────────────────────▼───────────────────────────────────┐
 │                        API LAYER                            │
 │                                                             │
-│   Django 4.2  │  Django REST Framework  │  Simple JWT      │
-│   drf-spectacular (OpenAPI)  │  Celery (async tasks)       │
+│   Django   │  Django REST Framework  │  Simple JWT          │
+│   drf-spectacular (OpenAPI)  │  Celery (async tasks)        │
 └─────────────────────────┬───────────────────────────────────┘
                           │
 ┌─────────────────────────▼───────────────────────────────────┐
 │                      DATA LAYER                             │
 │                                                             │
-│   PostgreSQL 15  │  Redis (cache + Celery broker)          │
-│   Cloudinary (media storage)                               │
+│   PostgreSQL  │  Redis (cache + Celery broker)              │
+│   Cloudinary (media storage)                                │ 
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -127,7 +127,7 @@ Silog follows a **decoupled client-server architecture** with a React SPA fronte
 |---|---|---|
 | Python | 3.11+ | Runtime |
 | Django | 5.2 LTS | Web framework, ORM, admin |
-| Django REST Framework | 3.14+ | REST API toolkit |
+| Django REST Framework | 3.15+ | REST API toolkit |
 | Simple JWT | 5.3+ | JWT authentication |
 | drf-spectacular | 0.27+ | OpenAPI 3.0 schema + Swagger UI |
 | Celery | 5.3+ | Async task queue (report generation, emails) |
@@ -658,11 +658,6 @@ Contributions are welcome. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) for 
 
 ---
 
-## License
-
-This project is licensed under the **MIT License**. See the [`LICENSE`](LICENSE) file for details.
-
----
 
 <p align="center">
   Built with ❤️ as a SIWES project · Computer Science Department · 2025
