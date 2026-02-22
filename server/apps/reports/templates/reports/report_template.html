@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SIWES Logbook Report — {{ student.full_name }}</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.6;
+      color: #1e293b;
+    }
+
+    /* ─── Cover Page ─── */
+    .cover {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #166534 0%, #14532d 100%);
+      color: white;
+      text-align: center;
+      padding: 60px 40px;
+      page-break-after: always;
+    }
+    .cover-logo {
+      width: 64px;
+      height: 64px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 32px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .cover h1 { font-size: 28pt; font-weight: 700; margin-bottom: 8px; }
+    .cover h2 { font-size: 14pt; font-weight: 400; opacity: 0.85; margin-bottom: 48px; }
+    .cover-divider { width: 64px; height: 3px; background: rgba(255,255,255,0.4); margin: 32px auto; border-radius: 2px; }
+    .cover-meta { font-size: 11pt; opacity: 0.9; line-height: 2; }
+    .cover-meta strong { font-weight: 600; }
+
+    /* ─── Page setup ─── */
+    @page { size: A4; margin: 20mm 18mm; }
+
+    /* ─── Header / Footer ─── */
+    .page-header {
+      border-bottom: 2px solid #16a34a;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .page-header-title { font-size: 8pt; color: #64748b; }
+    .page-header-name  { font-size: 10pt; font-weight: 600; color: #166534; }
+
+    /* ─── Section titles ─── */
+    h2.section {
+      font-size: 14pt;
+      font-weight: 700;
+      color: #166534;
+      margin: 32px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #dcfce7;
+    }
+
+    /* ─── Summary table ─── */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .summary-card {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .summary-card .value { font-size: 22pt; font-weight: 700; color: #16a34a; }
+    .summary-card .label { font-size: 8pt; color: #64748b; margin-top: 2px; }
+
+    /* ─── Skills table ─── */
+    table.skills {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+      margin-bottom: 24px;
+    }
+    table.skills th {
+      background: #166534;
+      color: white;
+      padding: 8px 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+    table.skills td { padding: 7px 12px; border-bottom: 1px solid #e2e8f0; }
+    table.skills tr:nth-child(even) td { background: #f8fafc; }
+
+    /* ─── Entry cards ─── */
+    .entry-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+    }
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .entry-title  { font-size: 11pt; font-weight: 600; color: #1e293b; }
+    .entry-date   { font-size: 8pt; color: #64748b; white-space: nowrap; }
+    .entry-hours  {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 8pt;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .entry-description { font-size: 9pt; color: #334155; line-height: 1.7; }
+    .entry-skills { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-chip {
+      font-size: 7pt;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .skill-technical  { background: #dbeafe; color: #1d4ed8; }
+    .skill-soft_skill { background: #ede9fe; color: #6d28d9; }
+    .skill-tool       { background: #ffedd5; color: #c2410c; }
+    .skill-language_framework { background: #dcfce7; color: #166534; }
+
+    /* ─── Footer ─── */
+    .footer {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 8pt;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+
+  <!-- Cover Page -->
+  <div class="cover">
+    <div class="cover-logo">S</div>
+    <h1>SIWES Logbook Report</h1>
+    <h2>Student Industrial Work Experience Scheme</h2>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <p><strong>{{ student.full_name }}</strong></p>
+      <p>{{ student.matric_number }}{% if student.department %} · {{ student.department }}{% endif %}</p>
+      <p>{{ student.institution }}</p>
+      <br>
+      <p>Period: <strong>{{ report.period_start }} — {{ report.period_end }}</strong></p>
+      <p>Generated: {{ generated_date }}</p>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="page-header">
+    <span class="page-header-name">{{ student.full_name }}</span>
+    <span class="page-header-title">SIWES Logbook Report · {{ report.period_start }} – {{ report.period_end }}</span>
+  </div>
+
+  <h2 class="section">Programme Summary</h2>
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="value">{{ total_entries }}</div>
+      <div class="label">Log Entries</div>
+    </div>
+    <div class="summary-card">
+      <div class="value">{{ total_hours }}</div>
+      <div class="label">Hours Logged</div>
+    </div>
+    <div class="summary-card">
+      <div class="value">{{ top_skills|length }}</div>
+      <div class="label">Unique Skills</div>
+    </div>
+  </div>
+
+  <!-- Skills Acquired -->
+  {% if top_skills %}
+  <h2 class="section">Skills Acquired</h2>
+  <table class="skills">
+    <thead>
+      <tr>
+        <th>Skill</th>
+        <th>Category</th>
+        <th>Frequency</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for skill in top_skills %}
+      <tr>
+        <td>{{ skill.skill_name }}</td>
+        <td>{{ skill.category|title }}</td>
+        <td>{{ skill.count }} entries</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  <!-- Daily Entries -->
+  <div class="page-break"></div>
+  <div class="page-header">
+    <span class="page-header-name">{{ student.full_name }}</span>
+    <span class="page-header-title">Daily Activity Log</span>
+  </div>
+
+  <h2 class="section">Daily Activity Log</h2>
+
+  {% for entry in entries %}
+  <div class="entry-card">
+    <div class="entry-header">
+      <div class="entry-title">{{ entry.title }}</div>
+      <div class="entry-date">{{ entry.entry_date }}</div>
+    </div>
+    <span class="entry-hours">{{ entry.hours }} hrs</span>
+    <div class="entry-description">{{ entry.description }}</div>
+    {% if entry.skill_tags.all %}
+    <div class="entry-skills">
+      {% for tag in entry.skill_tags.all %}
+      <span class="skill-chip skill-{{ tag.category }}">{{ tag.skill_name }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% empty %}
+  <p style="color: #94a3b8; font-style: italic;">No entries for this period.</p>
+  {% endfor %}
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>Generated by Silog — SIWES Digital Logbook Platform</span>
+    <span>{{ generated_date }}</span>
+  </div>
+
+</body>
+</html>
