@@ -1,6 +1,7 @@
 import os
 from .base import *
 import environ
+import dj_database_url
 
 
 ALLOWED_HOSTS = [os.environ.get['RENDER_EXTERNAL_HOSTNAME']]
@@ -38,5 +39,8 @@ STORAGES = [
 
 # Database
 DATABASES = {
-    "default": env.db("DATABASE_URL", default="sqlite:///db.sqlite3")
+    "default": dj_database_url.config(
+      default = os.environ['DATABASE_URL'],
+      conn_max_age = 600
+    )
 }
