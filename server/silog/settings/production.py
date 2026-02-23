@@ -1,7 +1,7 @@
 import os 
 import dj_database_url
-from .settings import * 
-from .settings import BASE_DIR
+from .base import * 
+from .base import BASE_DIR
 
 ALLOWED_HOSTS = [os.environ.get('RENDER_EXTERNAL_HOSTNAME')]
 CSRF_TRUSTED_ORIGINS = ['https://'+os.environ.get('RENDER_EXTERNAL_HOSTNAME')]
@@ -22,7 +22,7 @@ MIDDLEWARE = [
 ]
 
 CORS_ALLOWED_ORIGINS = [
-    'https://render-deploy-tutorial-reactjs-code.onrender.com'
+    'https://silog.onrender.com'
 ]
 
 STORAGES = {
@@ -63,7 +63,7 @@ LOGGING = {
 
 
 
-ADMINS = [("CBI Analytics", "YOUREMAIL@EMAIL.com")]
+ADMINS = [("Faruk", "farukidris19@gamil.com")]
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
