@@ -1,4 +1,4 @@
-# Environment & Secrets 
+#  Environment & Secrets 
 .env
 .env.*
 .env.local
@@ -12,12 +12,12 @@ node_modules/
 .pnp
 .pnp.js
 
-# Build Output
+# Build Output 
 dist/
 dist-ssr/
 build/
 
-#  Vite
+# Vite 
 *.local
 .vite/
 
@@ -34,7 +34,7 @@ coverage/
 .DS_Store
 Thumbs.db
 
-#  Logs
+#  Logs 
 logs/
 *.log
 npm-debug.log*
@@ -42,7 +42,7 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-#  Misc
+#  Misc 
 *.bak
 *.tmp
 *.orig

@@ -658,6 +658,13 @@ Contributions are welcome. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) for 
 
 ---
 
+``` 
+#  Credentials (For testing):
+  ┌─────────────────────────────────────────────────────┐
+  │  Student    student@silog.dev    / SilogDev123!     │
+  │  Supervisor supervisor@silog.dev / SilogDev123!     │
+  └─────────────────────────────────────────────────────┘
+```
 
 <p align="center">
   Built with ❤️ as a SIWES project · Computer Science Department · 2025
