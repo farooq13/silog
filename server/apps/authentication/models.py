@@ -40,6 +40,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     class Role(models.TextChoices):
         STUDENT = "student", "Student"
         SUPERVISOR = "supervisor", "Supervisor"
+        SUPERUSER = "superuser", "Superuser"
 
     # Primary key
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
