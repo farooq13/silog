@@ -1,6 +1,8 @@
 import axios from 'axios'
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1'
+// const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1'
+const isDevelopment = import.meta.env.MODE === 'development' 
+const BASE_URL = isDevelopment ? import.meta.env.VITE_API_BASE_URL_LOCAL : import.meta.env.VITE_API_BASE_URL_DEPLOY;
 
 const client = axios.create({
   baseURL: BASE_URL,
