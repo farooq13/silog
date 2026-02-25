@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 from datetime import timedelta
 import environ
+import dj_database_url
 
 # Paths
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -84,6 +85,8 @@ WSGI_APPLICATION = "silog.wsgi.application"
 DATABASES = {
     "default": env.db("DATABASE_URL", default="sqlite:///db.sqlite3")
 }
+
+DATABASES['default'] = dj_database_url.parse(env('DATABASE_URL'))
 
 # Auth
 AUTH_USER_MODEL = "authentication.User"
