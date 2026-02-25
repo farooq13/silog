@@ -103,7 +103,7 @@ export default function LoginPage() {
                   {...register('email')}
                   type="email"
                   className="input"
-                  placeholder="you@university.edu.ng"
+                  placeholder="your email"
                   autoComplete="email"
                   autoFocus
                 />
