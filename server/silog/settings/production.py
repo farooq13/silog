@@ -22,7 +22,7 @@ MIDDLEWARE = [
 ]
 
 CORS_ALLOWED_ORIGINS = [
-    'https://silog-nine.vercel.app',
+    'https://silog-lyart.vercel.app',
 ]
 
 STORAGES = {
