@@ -35,7 +35,7 @@ export default function RegisterPage() {
 
   const { register, handleSubmit, watch, trigger, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(schema),
-    defaultValues: { role: '' },
+    defaultValues: { role: undefined },
   })
 
   const role = watch('role')
@@ -151,7 +151,7 @@ export default function RegisterPage() {
             {/* Step 1: Role */}
             {step === 1 && (
               <div className="space-y-4">
-                <input type="hidden" {...register('role')} />
+               
                 <div className="grid gap-3">
                   {[
                     { value: 'student', icon: GraduationCap, title: 'Student', desc: 'I\'m doing SIWES and want to log my industrial training activities.' },
