@@ -6,8 +6,7 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView, Sp
 
 urlpatterns = [
     # Admin
-    path('admin/', include('admin_honeypot.urls', namespace='admin_honeypot')),
-    path("adminonly/", admin.site.urls),
+    path('admin/', admin.site.urls),
 
     # API v1
     path("api/v1/auth/", include("apps.authentication.urls")),

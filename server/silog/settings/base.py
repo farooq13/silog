@@ -33,7 +33,6 @@ THIRD_PARTY_APPS = [
     "corsheaders",
     "django_filters",
     "drf_spectacular",
-    "admin_honeypot",
 ]
 
 LOCAL_APPS = [
