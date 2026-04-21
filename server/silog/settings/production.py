@@ -27,7 +27,7 @@ MIDDLEWARE = [
 ]
 
 CORS_ALLOWED_ORIGINS = [
-    'https://silog.onrender.com/',
+    'https://silog.onrender.com',
 ]
 
 CORS_ALLOW_CREDENTIALS = True
