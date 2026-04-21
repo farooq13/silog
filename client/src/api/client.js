@@ -1,13 +1,11 @@
 import axios from 'axios'
 
-console.log('MODE:', import.meta.env.MODE)
-console.log('API URL:', import.meta.env.VITE_API_BASE_URL)
+const isDevelopment = import.meta.env.MODE === 'development';
+const baseUrl = isDevelopment ? import.meta.env.VITE_API_BASE_URL_LOCAL : import.meta.env.VITE_API_BASE_URL_DEPLOY;
 
-// const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1'
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1'
 
 const client = axios.create({
-  baseURL: BASE_URL,
+  baseURL: baseUrl,
   headers: { 'Content-Type': 'application/json' },
   timeout: 30000,
 })
