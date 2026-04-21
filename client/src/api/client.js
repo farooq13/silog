@@ -1,7 +1,9 @@
 import axios from 'axios'
 
 const isDevelopment = import.meta.env.MODE === 'development';
-const baseUrl = isDevelopment ? import.meta.env.VITE_API_BASE_URL_LOCAL : import.meta.env.VITE_API_BASE_URL_DEPLOY;
+const baseUrl = isDevelopment 
+  ? (import.meta.env.VITE_API_BASE_URL_LOCAL || 'http://localhost:8000/api/v1') 
+  : (import.meta.env.VITE_API_BASE_URL_DEPLOY || 'https://silog-api.onrender.com/api/v1');
 
 
 const client = axios.create({
@@ -59,7 +61,7 @@ client.interceptors.response.use(
       }
 
       try {
-        const { data } = await axios.post(`${BASE_URL}/auth/token/refresh/`, { refresh: refreshToken })
+        const { data } = await axios.post(`${baseUrl}/auth/token/refresh/`, { refresh: refreshToken })
         localStorage.setItem('silog_access', data.access)
         client.defaults.headers.common.Authorization = `Bearer ${data.access}`
         processQueue(null, data.access)
