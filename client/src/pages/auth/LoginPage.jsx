@@ -52,14 +52,13 @@ export default function LoginPage() {
             Document your<br />industrial journey
           </h1>
           <p className="text-brand-200 text-lg leading-relaxed max-w-sm">
-            The modern SIWES logbook platform that turns your 6-month experience into a professional portfolio.
+            Turn your 6-month experience into a professional portfolio.
           </p>
         </div>
 
         {/* Feature pills */}
         <div className="relative space-y-3">
           {[
-            ' Digital logbook with search & filters',
             ' Visual analytics & skills tracker',
             ' One-click professional PDF reports',
             ' Real-time supervisor feedback',
