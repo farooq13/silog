@@ -60,7 +60,6 @@ export default function LoginPage() {
         <div className="relative space-y-3">
           {[
             ' Visual analytics & skills tracker',
-            ' One-click professional PDF reports',
             ' Real-time supervisor feedback',
           ].map((f) => (
             <div key={f} className="flex items-center gap-3 bg-white/10 backdrop-blur rounded-xl px-4 py-3">
