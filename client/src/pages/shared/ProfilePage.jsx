@@ -4,6 +4,7 @@ import { useMutation } from '@tanstack/react-query'
 import { Check, Loader2, Lock } from 'lucide-react'
 import { authApi } from '@/api/auth'
 import { useAuth } from '@/context/AuthContext'
+import toast from 'react-hot-toast'
 
 export default function ProfilePage() {
   const { user, updateUser } = useAuth()
@@ -28,8 +29,12 @@ export default function ProfilePage() {
     onSuccess: ({ data }) => {
       updateUser(data)
       setSaved(true)
+      toast.success('Profile updated successfully!')
       setTimeout(() => setSaved(false), 2000)
     },
+    onError: (err) => {
+      toast.error('Failed to update profile.')
+    }
   })
 
   const pwMutation = useMutation({
@@ -37,9 +42,14 @@ export default function ProfilePage() {
     onSuccess: () => {
       pwReset()
       setPwSaved(true)
+      toast.success('Password updated successfully!')
       setTimeout(() => setPwSaved(false), 2000)
     },
-    onError: (err) => setPwError(err.response?.data?.error?.message || 'Password change failed.'),
+    onError: (err) => {
+      const msg = err.response?.data?.error?.message || 'Password change failed.'
+      setPwError(msg)
+      toast.error(msg)
+    },
   })
 
   return (
