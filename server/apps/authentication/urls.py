@@ -5,6 +5,7 @@ from .views import (
     RegisterView, LoginView, LogoutView,
     MeView, ChangePasswordView,
     SupervisorAssignmentView, SupervisorAssignmentDetailView,
+    UserListView,
 )
 
 urlpatterns = [
@@ -16,4 +17,5 @@ urlpatterns = [
     path("change-password/", ChangePasswordView.as_view(), name="auth-change-password"),
     path("assignments/", SupervisorAssignmentView.as_view(), name="auth-assignments"),
     path("assignments/<uuid:pk>/", SupervisorAssignmentDetailView.as_view(), name="auth-assignment-detail"),
+    path("users/", UserListView.as_view(), name="auth-users"),
 ]

@@ -4,6 +4,7 @@ import { useMutation } from '@tanstack/react-query'
 import { Check, Loader2, Lock } from 'lucide-react'
 import { authApi } from '@/api/auth'
 import { useAuth } from '@/context/AuthContext'
+import LetterheadConfig from '@/components/supervisor/LetterheadConfig'
 
 export default function ProfilePage() {
   const { user, updateUser } = useAuth()
@@ -122,6 +123,9 @@ export default function ProfilePage() {
           </button>
         </form>
       </div>
+
+      {/* Supervisor Letterhead Config */}
+      {user?.role === 'supervisor' && <LetterheadConfig />}
     </div>
   )
 }

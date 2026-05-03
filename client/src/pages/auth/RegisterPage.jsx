@@ -113,18 +113,18 @@ export default function RegisterPage() {
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="label">First name</label>
-                    <input {...register('first_name')} className="input" placeholder="Chidi" />
+                    <input {...register('first_name')} className="input" placeholder="First name" />
                     {errors.first_name && <p className="mt-1 text-xs text-red-600">{errors.first_name.message}</p>}
                   </div>
                   <div>
                     <label className="label">Last name</label>
-                    <input {...register('last_name')} className="input" placeholder="Okafor" />
+                    <input {...register('last_name')} className="input" placeholder="Last name" />
                     {errors.last_name && <p className="mt-1 text-xs text-red-600">{errors.last_name.message}</p>}
                   </div>
                 </div>
                 <div>
                   <label className="label">Email address</label>
-                  <input {...register('email')} type="email" className="input" placeholder="you@university.edu.ng" />
+                  <input {...register('email')} type="email" className="input" placeholder="your email" />
                   {errors.email && <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>}
                 </div>
                 <div>
@@ -197,7 +197,7 @@ export default function RegisterPage() {
               <div className="space-y-4">
                 <div>
                   <label className="label">Institution</label>
-                  <input {...register('institution')} className="input" placeholder="University of Lagos" />
+                  <input {...register('institution')} className="input" placeholder="Gombe State University" />
                 </div>
                 <div>
                   <label className="label">Department</label>
