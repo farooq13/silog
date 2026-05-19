@@ -2,7 +2,7 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, BookOpen, BarChart3, Zap,
   FileText, Users, LogOut, X, BookMarked,
-  Bell, User, ChevronRight, Award
+  Bell, User, ChevronRight, Award, Briefcase
 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { cn } from '@/utils'
@@ -12,6 +12,8 @@ const studentNav = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { to: '/logbook', icon: BookOpen, label: 'Logbook' },
   { to: '/skills', icon: Zap, label: 'Skills' },
+  { to: '/jobs', icon: Briefcase, label: 'Job Board' },
+  { to: '/jobs/tracker', icon: BookMarked, label: 'Job Tracker' },
   { to: '/analytics', icon: BarChart3, label: 'Analytics' },
   { to: '/weekly-reports', icon: FileText, label: 'Weekly Reports' },
   { to: '/recommendations', icon: Award, label: 'Recommendations' },
@@ -21,6 +23,12 @@ const supervisorNav = [
   { to: '/supervisor', icon: Users, label: 'My Students' },
   { to: '/notifications', icon: Bell, label: 'Notifications' },
   { to: '/supervisor/recommendations', icon: Award, label: 'Recommendations' },
+]
+
+const companyNav = [
+  { to: '/company', icon: LayoutDashboard, label: 'Dashboard' },
+  { to: '/company/post-job', icon: Briefcase, label: 'Post a Job' },
+  { to: '/company/applications', icon: Users, label: 'Applications' },
 ]
 
 const sharedNav = [
@@ -57,7 +65,7 @@ export default function Sidebar({ open, onClose }) {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
 
-  const navItems = user?.role === 'supervisor' ? supervisorNav : studentNav
+  const navItems = user?.role === 'supervisor' ? supervisorNav : user?.role === 'company' ? companyNav : studentNav
 
   const handleLogout = async () => {
     await logout()
@@ -119,7 +127,7 @@ export default function Sidebar({ open, onClose }) {
         {/* Navigation */}
         <nav className="flex-1 px-4 space-y-1 overflow-y-auto scrollbar-thin">
           <p className="text-[10px] font-semibold text-slate-400 dark:text-slate-600 uppercase tracking-wider px-3 mb-2">
-            {user?.role === 'supervisor' ? 'Supervision' : 'My SIWES'}
+            {user?.role === 'supervisor' ? 'Supervision' : user?.role === 'company' ? 'Recruiting' : 'My SIWES'}
           </p>
           {navItems.map((item) => (
             <NavItem key={item.to} {...item} onClick={onClose} />

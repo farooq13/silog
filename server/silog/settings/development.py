@@ -4,7 +4,7 @@ from .base import *  # noqa
 DEBUG = True
 ALLOWED_HOSTS = ["*"]
 
-# Use SQLite for quick local dev (swap DATABASE_URL in .env for PostgreSQL)
+# Use SQLite for local dev
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",

@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { BookMarked, ArrowRight, ArrowLeft, Loader2, GraduationCap, Briefcase, Eye, EyeOff } from 'lucide-react'
+import { BookMarked, ArrowRight, ArrowLeft, Loader2, GraduationCap, Briefcase, Building2, Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import ThemeToggle from '@/components/layout/ThemeToggle'
 import { cn } from '@/utils'
@@ -14,12 +14,16 @@ const schema = z.object({
   email: z.string().email('Enter a valid email'),
   password: z.string().min(8, 'Password must be at least 8 characters'),
   password_confirm: z.string(),
-  role: z.enum(['student', 'supervisor'], { required_error: 'Select a role' }),
+  role: z.enum(['student', 'supervisor', 'company'], { required_error: 'Select a role' }),
   institution: z.string().optional(),
   department: z.string().optional(),
   matric_number: z.string().optional(),
   siwes_start_date: z.string().optional(),
   siwes_end_date: z.string().optional(),
+  company_name: z.string().optional(),
+  company_website: z.string().url('Enter a valid URL').optional().or(z.literal('')),
+  company_size: z.string().optional(),
+  industry: z.string().optional(),
 }).refine(d => d.password === d.password_confirm, {
   message: 'Passwords do not match', path: ['password_confirm'],
 })
@@ -52,7 +56,13 @@ export default function RegisterPage() {
     setApiError('')
     try {
       const result = await authRegister(data)
-      navigate(result.user.role === 'supervisor' ? '/supervisor' : '/dashboard')
+      if (result.user.role === 'company') {
+        navigate('/company')
+      } else if (result.user.role === 'supervisor') {
+        navigate('/supervisor')
+      } else {
+        navigate('/dashboard')
+      }
     } catch (err) {
       setApiError(err.response?.data?.error?.message || 'Registration failed. Please try again.')
       setStep(0)
@@ -156,6 +166,7 @@ export default function RegisterPage() {
                   {[
                     { value: 'student', icon: GraduationCap, title: 'Student', desc: 'I\'m doing SIWES and want to log my industrial training activities.' },
                     { value: 'supervisor', icon: Briefcase, title: 'Supervisor', desc: 'I supervise students and need to monitor their progress.' },
+                    { value: 'company', icon: Building2, title: 'Company', desc: 'I want to hire students for internships or entry-level positions.' },
                   ].map(({ value, icon: Icon, title, desc }) => (
                     <label
                       key={value}
@@ -195,30 +206,63 @@ export default function RegisterPage() {
             {/* Step 2: Details */}
             {step === 2 && (
               <div className="space-y-4">
-                <div>
-                  <label className="label">Institution</label>
-                  <input {...register('institution')} className="input" placeholder="Gombe State University" />
-                </div>
-                <div>
-                  <label className="label">Department</label>
-                  <input {...register('department')} className="input" placeholder="Computer Science" />
-                </div>
-                {role === 'student' && (
+                {role === 'company' ? (
                   <>
                     <div>
-                      <label className="label">Matric number</label>
-                      <input {...register('matric_number')} className="input" placeholder="e.g. 2020/12345" />
+                      <label className="label">Company Name</label>
+                      <input {...register('company_name')} className="input" placeholder="Your company name" />
+                    </div>
+                    <div>
+                      <label className="label">Industry</label>
+                      <input {...register('industry')} className="input" placeholder="Technology" />
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="label">SIWES start date</label>
-                        <input {...register('siwes_start_date')} type="date" className="input" />
+                        <label className="label">Company Size</label>
+                        <select {...register('company_size')} className="input">
+                          <option value="">Select size...</option>
+                          <option value="1-10">1-10 employees</option>
+                          <option value="11-50">11-50 employees</option>
+                          <option value="51-200">51-200 employees</option>
+                          <option value="201-500">201-500 employees</option>
+                          <option value="500+">500+ employees</option>
+                        </select>
                       </div>
                       <div>
-                        <label className="label">SIWES end date</label>
-                        <input {...register('siwes_end_date')} type="date" className="input" />
+                        <label className="label">Website (Optional)</label>
+                        <input {...register('company_website')} type="url" className="input" placeholder="https://acme.com" />
+                        {errors.company_website && <p className="mt-1 text-xs text-red-600">{errors.company_website.message}</p>}
                       </div>
                     </div>
+                  </>
+                ) : (
+                  <>
+                    <div>
+                      <label className="label">Institution</label>
+                      <input {...register('institution')} className="input" placeholder="University of Lagos" />
+                    </div>
+                    <div>
+                      <label className="label">Department</label>
+                      <input {...register('department')} className="input" placeholder="Computer Science" />
+                    </div>
+                    {role === 'student' && (
+                      <>
+                        <div>
+                          <label className="label">Matric number</label>
+                          <input {...register('matric_number')} className="input" placeholder="e.g. 2020/12345" />
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <label className="label">SIWES start date</label>
+                            <input {...register('siwes_start_date')} type="date" className="input" />
+                          </div>
+                          <div>
+                            <label className="label">SIWES end date</label>
+                            <input {...register('siwes_end_date')} type="date" className="input" />
+                          </div>
+                        </div>
+                      </>
+                    )}
                   </>
                 )}
                 <div className="flex gap-3">

@@ -148,14 +148,24 @@ class CommentListCreateView(generics.ListCreateAPIView):
             raise PermissionDenied("Only supervisors can leave comments.")
         entry = self._get_entry()
         comment = serializer.save(entry=entry)
-        # Notify the student
+        supervisor = self.request.user
+
+        # In-app notification
         NotificationService.create(
             user=entry.student,
             notification_type="comment_added",
             title="New comment on your entry",
-            body=f"{self.request.user.full_name} commented on \"{entry.title}\"",
+            body=f"{supervisor.full_name} commented on \"{entry.title}\"",
             data={"entry_id": str(entry.id), "comment_id": str(comment.id)},
         )
+
+        # Email notification (async via Celery, fallback to sync)
+        try:
+            from apps.notifications.tasks import send_comment_notification_email
+            send_comment_notification_email.delay(str(entry.id), str(comment.id), str(supervisor.id))
+        except Exception:
+            from apps.notifications.email_service import notify_supervisor_commented
+            notify_supervisor_commented(entry, comment, supervisor)
 
 
 class AttachmentUploadView(APIView):
@@ -202,17 +212,19 @@ class WeeklyReportListCreateView(generics.ListCreateAPIView):
 
     def perform_create(self, serializer):
         report = serializer.save()
-        # Notify supervisors
+        student = self.request.user
+
+        # Notify supervisors (in-app + email)
         from apps.authentication.models import SupervisorAssignment
         assignments = SupervisorAssignment.objects.filter(
-            student=self.request.user
+            student=student
         ).select_related("supervisor")
         for assignment in assignments:
             NotificationService.create(
                 user=assignment.supervisor,
                 notification_type="report_submitted",
                 title="New weekly report to review",
-                body=f"{self.request.user.full_name} submitted their week {report.week_start} report.",
+                body=f"{student.full_name} submitted their week {report.week_start} report.",
                 data={"report_id": str(report.id)},
             )
 
@@ -241,7 +253,7 @@ class WeeklyReportReviewView(APIView):
         serializer.is_valid(raise_exception=True)
         review = serializer.save()
 
-        # Notify student
+        # In-app notification
         action_label = "approved" if review.action == "approved" else "revision requested on"
         NotificationService.create(
             user=report.student,
@@ -250,5 +262,13 @@ class WeeklyReportReviewView(APIView):
             body=f"{request.user.full_name} {action_label} your week {report.week_start} report.",
             data={"report_id": str(report.id)},
         )
+
+        # Email notification (async via Celery, fallback to sync)
+        try:
+            from apps.notifications.tasks import send_report_reviewed_email
+            send_report_reviewed_email.delay(str(report.id), str(review.id), str(request.user.id))
+        except Exception:
+            from apps.notifications.email_service import notify_report_reviewed
+            notify_report_reviewed(report, review, request.user)
 
         return Response(WeeklyReportSerializer(report, context={"request": request}).data)

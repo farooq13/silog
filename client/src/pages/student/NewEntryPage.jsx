@@ -7,6 +7,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft, Plus, X, Save, Send, Loader2, Tag } from 'lucide-react'
 import { logbookApi } from '@/api/logbook'
 import { cn, SKILL_CATEGORY_COLORS } from '@/utils/index.js'
+import toast from 'react-hot-toast'
 
 const schema = z.object({
   entry_date: z.string().min(1, 'Date is required'),
@@ -72,10 +73,13 @@ export default function NewEntryPage() {
     onSuccess: (res) => {
       queryClient.invalidateQueries(['logbook'])
       queryClient.invalidateQueries(['analytics'])
+      toast.success(isEditing ? 'Logbook entry updated!' : 'Logbook entry created!')
       navigate(`/logbook/${res.data.id}`)
     },
     onError: (err) => {
-      setApiError(err.response?.data?.error?.message || 'Failed to save entry.')
+      const msg = err.response?.data?.error?.message || 'Failed to save entry.'
+      setApiError(msg)
+      toast.error(msg)
     },
   })
 

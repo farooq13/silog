@@ -181,7 +181,23 @@ class SupervisorAssignmentView(generics.ListCreateAPIView):
         ).select_related("supervisor")
 
     def perform_create(self, serializer):
-        serializer.save()
+        assignment = serializer.save()
+
+        # Email the supervisor (async via Celery, fallback to sync)
+        try:
+            from apps.notifications.tasks import send_student_assigned_email
+            send_student_assigned_email.delay(
+                str(self.request.user.id),
+                str(assignment.supervisor.id),
+                assignment.supervisor_type,
+            )
+        except Exception:
+            from apps.notifications.email_service import notify_student_assigned
+            notify_student_assigned(
+                self.request.user,
+                assignment.supervisor,
+                assignment.supervisor_type,
+            )
 
 
 class SupervisorAssignmentDetailView(generics.DestroyAPIView):

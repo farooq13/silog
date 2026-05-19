@@ -38,7 +38,7 @@ def _extract_message(data) -> str:
         first_key = next(iter(data))
         val = data[first_key]
         msg = val[0] if isinstance(val, list) else val
-        return f"{first_key}: {msg}"
+        return str(msg)
     if isinstance(data, list):
         return str(data[0])
     return str(data)
