@@ -3,10 +3,15 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView, SpectacularRedocView
+from django.http import JsonResponse
+
+def health_check(request):
+    return JsonResponse({"status": "ok", "message": "Silog API is running"})
 
 urlpatterns = [
+    path('', health_check, name='health_check'),
     # Admin
-    path("admin/", admin.site.urls),
+    path('admin/', admin.site.urls),
 
     # API v1
     path("api/v1/auth/", include("apps.authentication.urls")),

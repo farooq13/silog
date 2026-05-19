@@ -87,6 +87,7 @@ DATABASES = {
     "default": env.db("DATABASE_URL", default="sqlite:///db.sqlite3")
 }
 
+
 # Auth
 AUTH_USER_MODEL = "authentication.User"
 

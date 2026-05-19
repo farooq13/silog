@@ -94,7 +94,6 @@ export default function AppRouter() {
             <Route path="/company/applications" element={<ManageApplicationsPage />} />
           </Route>
         </Route>
-
         {/* Shared protected routes */}
         <Route element={<ProtectedRoute />}>
           <Route element={<AppShell />}>
