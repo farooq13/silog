@@ -2,7 +2,7 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, BookOpen, BarChart3, Zap,
   FileText, Users, LogOut, X, BookMarked,
-  Bell, User, ChevronRight, Briefcase
+  Bell, User, ChevronRight, Award, Briefcase
 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { cn } from '@/utils'
@@ -16,11 +16,13 @@ const studentNav = [
   { to: '/jobs/tracker', icon: BookMarked, label: 'Job Tracker' },
   { to: '/analytics', icon: BarChart3, label: 'Analytics' },
   { to: '/weekly-reports', icon: FileText, label: 'Weekly Reports' },
+  { to: '/recommendations', icon: Award, label: 'Recommendations' },
 ]
 
 const supervisorNav = [
   { to: '/supervisor', icon: Users, label: 'My Students' },
   { to: '/notifications', icon: Bell, label: 'Notifications' },
+  { to: '/supervisor/recommendations', icon: Award, label: 'Recommendations' },
 ]
 
 const companyNav = [

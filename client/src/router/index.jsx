@@ -16,6 +16,10 @@ import SupervisorDashboard from '@/pages/supervisor/SupervisorDashboard'
 import StudentDetailPage from '@/pages/supervisor/StudentDetailPage'
 import ProfilePage from '@/pages/shared/ProfilePage'
 import NotificationsPage from '@/pages/shared/NotificationsPage'
+import StudentRecommendationsPage from '@/pages/student/RecommendationsPage'
+import SupervisorRecommendationsPage from '@/pages/supervisor/RecommendationsPage'
+import WriteRecommendationPage from '@/pages/supervisor/WriteRecommendationPage'
+import VerifyRecommendationPage from '@/pages/public/VerifyRecommendationPage'
 import CompanyDashboard from '@/pages/company/Dashboard'
 import JobPostingPage from '@/pages/company/JobPostingPage'
 import ManageApplicationsPage from '@/pages/company/ManageApplicationsPage'
@@ -61,6 +65,7 @@ export default function AppRouter() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
         </Route>
+        <Route path="/verify/:document_id" element={<VerifyRecommendationPage />} />
 
         {/* Student routes */}
         <Route element={<ProtectedRoute allowedRoles={['student']} />}>
@@ -75,6 +80,7 @@ export default function AppRouter() {
             <Route path="/jobs/tracker" element={<ApplicationsTracker />} />
             <Route path="/analytics" element={<AnalyticsPage />} />
             <Route path="/weekly-reports" element={<WeeklyReportsPage />} />
+            <Route path="/recommendations" element={<StudentRecommendationsPage />} />
           </Route>
         </Route>
 
@@ -83,6 +89,8 @@ export default function AppRouter() {
           <Route element={<AppShell />}>
             <Route path="/supervisor" element={<SupervisorDashboard />} />
             <Route path="/supervisor/students/:studentId" element={<StudentDetailPage />} />
+            <Route path="/supervisor/recommendations" element={<SupervisorRecommendationsPage />} />
+            <Route path="/supervisor/recommendations/:id/write" element={<WriteRecommendationPage />} />
           </Route>
         </Route>
 

@@ -128,6 +128,23 @@ class MeView(generics.RetrieveUpdateAPIView):
         serializer.save()
         logger.info("Profile updated: %s", self.request.user.email)
 
+class UserListView(generics.ListAPIView):
+    """
+    GET /api/v1/auth/users/
+    List users, optionally filter by role (e.g. ?role=supervisor)
+    """
+    serializer_class = UserProfileSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        queryset = User.objects.filter(is_active=True)
+        role = self.request.query_params.get("role")
+        if role:
+            queryset = queryset.filter(role=role)
+        search = self.request.query_params.get("search")
+        if search:
+            queryset = queryset.filter(first_name__icontains=search) | queryset.filter(last_name__icontains=search)
+        return queryset
 
 class ChangePasswordView(APIView):
     """
