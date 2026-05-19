@@ -32,6 +32,7 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
             "institution", "department",
             "matric_number", "staff_id",
             "siwes_start_date", "siwes_end_date",
+            "company_name", "company_website", "company_size", "industry"
         ]
 
     def validate_email(self, value: str) -> str:
@@ -56,6 +57,11 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
                     raise serializers.ValidationError(
                         {"siwes_end_date": "End date must be after start date."}
                     )
+        elif role == User.Role.COMPANY:
+            if not attrs.get("company_name"):
+                raise serializers.ValidationError({"company_name": "Company name is required for companies."})
+            if not attrs.get("industry"):
+                raise serializers.ValidationError({"industry": "Industry is required for companies."})
 
         return attrs
 
@@ -81,6 +87,7 @@ class UserProfileSerializer(serializers.ModelSerializer):
             "role", "institution", "department",
             "matric_number", "staff_id",
             "siwes_start_date", "siwes_end_date",
+            "company_name", "company_website", "company_size", "industry", "is_verified",
             "avatar", "avatar_url", "bio",
             "date_joined", "created_at",
         ]
@@ -103,6 +110,7 @@ class UserProfileUpdateSerializer(serializers.ModelSerializer):
             "institution", "department",
             "matric_number", "staff_id",
             "siwes_start_date", "siwes_end_date",
+            "company_name", "company_website", "company_size", "industry",
             "avatar", "bio",
         ]
 

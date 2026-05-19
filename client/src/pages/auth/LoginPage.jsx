@@ -37,9 +37,9 @@ export default function LoginPage() {
       {/* Left panel — branding */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-brand-700 dark:bg-brand-900 flex-col justify-between p-12">
         {/* Decorative circles */}
-        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-600/40 blur-3xl" />
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-brand-800/60 blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-brand-500/20 blur-2xl" />
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full" />
+        <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full" />
 
         <div className="relative">
           <div className="flex items-center gap-3 mb-16">

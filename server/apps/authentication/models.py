@@ -40,6 +40,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     class Role(models.TextChoices):
         STUDENT = "student", "Student"
         SUPERVISOR = "supervisor", "Supervisor"
+        COMPANY = "company", "Company"
 
     # Primary key
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -61,6 +62,13 @@ class User(AbstractBaseUser, PermissionsMixin):
         max_length=50, blank=True, default="",
         help_text="Applicable for supervisors only.",
     )
+
+    # Company specific fields
+    company_name = models.CharField(max_length=255, blank=True, default="")
+    company_website = models.URLField(max_length=500, blank=True, default="")
+    company_size = models.CharField(max_length=50, blank=True, default="")
+    industry = models.CharField(max_length=100, blank=True, default="")
+    is_verified = models.BooleanField(default=False)
 
     # SIWES programme dates (students)
     siwes_start_date = models.DateField(null=True, blank=True)

@@ -12,6 +12,8 @@ urlpatterns = [
     path("api/v1/auth/", include("apps.authentication.urls")),
     path("api/v1/logbook/", include("apps.logbook.urls")),
     path("api/v1/skills/", include("apps.skills.urls")),
+    path("api/v1/recommendations/", include("apps.recommendations.urls")),
+    path("api/v1/jobs/", include("apps.jobs.urls")),
     path("api/v1/supervisor/", include("apps.supervisor.urls")),
     path("api/v1/reports/", include("apps.reports.urls")),
     path("api/v1/analytics/", include("apps.analytics.urls")),
