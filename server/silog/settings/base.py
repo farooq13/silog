@@ -43,6 +43,8 @@ LOCAL_APPS = [
     "apps.reports",
     "apps.analytics",
     "apps.notifications",
+    "apps.jobs",
+    "apps.recommendations",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -170,6 +172,21 @@ CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"
 CELERY_TIMEZONE = "Africa/Lagos"
+
+from celery.schedules import crontab
+
+CELERY_BEAT_SCHEDULE = {
+    "send-daily-job-alerts": {
+        "task": "apps.jobs.tasks.send_job_alerts",
+        "schedule": crontab(hour=8, minute=0),  # 8:00 AM every day
+        "args": ("daily",),
+    },
+    "send-weekly-job-alerts": {
+        "task": "apps.jobs.tasks.send_job_alerts",
+        "schedule": crontab(hour=8, minute=0, day_of_week=1),  # 8:00 AM every Monday
+        "args": ("weekly",),
+    },
+}
 
 # Email
 EMAIL_BACKEND = env(

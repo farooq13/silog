@@ -88,7 +88,7 @@ export default function StudentDashboard() {
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="page-title">Good morning, {user?.first_name}</h1>
+          <h1 className="page-title">Good morning, {user?.first_name} </h1>
           <p className="text-muted mt-1">Here's how your SIWES programme is going</p>
         </div>
         <Link to="/logbook/new" className="btn-primary hidden sm:flex">

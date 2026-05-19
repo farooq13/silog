@@ -16,6 +16,11 @@ import SupervisorDashboard from '@/pages/supervisor/SupervisorDashboard'
 import StudentDetailPage from '@/pages/supervisor/StudentDetailPage'
 import ProfilePage from '@/pages/shared/ProfilePage'
 import NotificationsPage from '@/pages/shared/NotificationsPage'
+import CompanyDashboard from '@/pages/company/Dashboard'
+import JobPostingPage from '@/pages/company/JobPostingPage'
+import ManageApplicationsPage from '@/pages/company/ManageApplicationsPage'
+import JobBoardPage from '@/pages/jobs/JobBoardPage'
+import ApplicationsTracker from '@/pages/jobs/ApplicationsTracker'
 
 function LoadingScreen() {
   return (
@@ -66,6 +71,8 @@ export default function AppRouter() {
             <Route path="/logbook/:id" element={<EntryDetailPage />} />
             <Route path="/logbook/:id/edit" element={<NewEntryPage />} />
             <Route path="/skills" element={<SkillsTrackerPage />} />
+            <Route path="/jobs" element={<JobBoardPage />} />
+            <Route path="/jobs/tracker" element={<ApplicationsTracker />} />
             <Route path="/analytics" element={<AnalyticsPage />} />
             <Route path="/weekly-reports" element={<WeeklyReportsPage />} />
           </Route>
@@ -79,6 +86,14 @@ export default function AppRouter() {
           </Route>
         </Route>
 
+        {/* Company routes */}
+        <Route element={<ProtectedRoute allowedRoles={['company']} />}>
+          <Route element={<AppShell />}>
+            <Route path="/company" element={<CompanyDashboard />} />
+            <Route path="/company/post-job" element={<JobPostingPage />} />
+            <Route path="/company/applications" element={<ManageApplicationsPage />} />
+          </Route>
+        </Route>
         {/* Shared protected routes */}
         <Route element={<ProtectedRoute />}>
           <Route element={<AppShell />}>

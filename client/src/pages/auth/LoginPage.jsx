@@ -37,9 +37,9 @@ export default function LoginPage() {
       {/* Left panel — branding */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-brand-700 dark:bg-brand-900 flex-col justify-between p-12">
         {/* Decorative circles */}
-        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-600/40 blur-3xl" />
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-brand-800/60 blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-brand-500/20 blur-2xl" />
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full" />
+        <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full" />
 
         <div className="relative">
           <div className="flex items-center gap-3 mb-16">
@@ -52,15 +52,17 @@ export default function LoginPage() {
             Document your<br />industrial journey
           </h1>
           <p className="text-brand-200 text-lg leading-relaxed max-w-sm">
-            Turn your 6-month experience into a professional portfolio.
+            The modern SIWES logbook platform that turns your 6-month experience into a professional portfolio.
           </p>
         </div>
 
         {/* Feature pills */}
         <div className="relative space-y-3">
           {[
-            ' Visual analytics & skills tracker',
-            ' Real-time supervisor feedback',
+            '  Digital logbook with search & filters',
+            '  Visual analytics & skills tracker',
+            '  One-click professional PDF reports',
+            '  Real-time supervisor feedback',
           ].map((f) => (
             <div key={f} className="flex items-center gap-3 bg-white/10 backdrop-blur rounded-xl px-4 py-3">
               <span className="text-sm text-brand-100">{f}</span>
@@ -101,7 +103,7 @@ export default function LoginPage() {
                   {...register('email')}
                   type="email"
                   className="input"
-                  placeholder="your email"
+                  placeholder="you@university.edu.ng"
                   autoComplete="email"
                   autoFocus
                 />

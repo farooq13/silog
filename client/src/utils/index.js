@@ -1,4 +1,4 @@
-// ── Class name merger ──
+// Class name merger
 import { clsx } from 'clsx'
 import { twMerge } from 'tailwind-merge'
 
@@ -6,7 +6,7 @@ export function cn(...inputs) {
   return twMerge(clsx(inputs))
 }
 
-// ── Date utilities ──
+// Date utilities
 import { format, formatDistanceToNow, parseISO, isValid } from 'date-fns'
 
 export const formatDate = (date, fmt = 'MMM d, yyyy') => {
@@ -36,7 +36,7 @@ export const getWeekBounds = (dateStr) => {
   }
 }
 
-// ── Number / string formatters ──
+// Number / string formatters
 export const formatHours = (hours) => {
   const h = Number(hours)
   if (h === 1) return '1 hr'

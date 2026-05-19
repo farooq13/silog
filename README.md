@@ -667,5 +667,5 @@ Contributions are welcome. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) for 
 ```
 
 <p align="center">
-  Built with ❤️ as a SIWES project · Computer Science Department · 2025
+  Built with  as a SIWES project · Computer Science Department · 2025
 </p>

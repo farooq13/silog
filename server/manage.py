@@ -4,7 +4,7 @@ import os
 import sys
 
 def main():
-    settings_module = 'silog.settings.production' if 'RENDER' in os.environ else 'silog.settings.development'
+    settings_module = 'silog.settings.production' if 'RENDER_EXTERNAL_HOSTNAME' in os.environ else 'silog.settings.development'
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", settings_module)
     try:
         from django.core.management import execute_from_command_line
